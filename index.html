@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>ARA 4100 · Planner · Dogs</title><meta name=description content="ARA 4100 · Planner · Dogs — local-first trilingual pet care agent">
+<style>:root{--h:30}*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(160deg,hsl(var(--h) 80% 92%),hsl(calc(var(--h) + 60) 80% 88%));color:#241b2e;min-height:100vh}
+header{padding:2rem 1rem 1rem;text-align:center}h1{margin:.2rem;font-size:clamp(1.4rem,4vw,2.4rem)}.sub{opacity:.8}main{max-width:860px;margin:auto;padding:1rem;display:grid;gap:1rem}
+.card{background:#ffffffd9;border-radius:18px;padding:1.1rem;box-shadow:0 8px 30px #0002}input,button,select{padding:.55rem .8rem;border-radius:10px;border:1px solid #0003;font:inherit}
+button{background:hsl(var(--h) 70% 45%);color:#fff;border:0;cursor:pointer}.row{display:flex;gap:.5rem;flex-wrap:wrap}.row input{flex:1;min-width:120px}
+ul,ol{padding-left:1.2rem}li{margin:.35rem 0}.big{font-size:1.25rem;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.7rem;margin-top:.7rem}
+.chip{background:hsl(var(--h) 75% 90%);border-radius:14px;padding:.8rem}footer{text-align:center;padding:1rem;opacity:.75}details{margin:.5rem 0}</style></head>
+<body><header><div style="font-size:3rem">🐶</div><h1>ARA 4100 · Planner · Dogs</h1><p class=sub id=desc></p>
+<label><span data-k=lang></span> <select id=lang><option value=en>English</option><option value=pt>Português</option><option value=es>Español</option></select></label></header>
+<main><section class=card><label data-k=date></label><input type=date id=date><p class=big><span id=cd>—</span> <span data-k=countdown></span></p></section>
+<section class=card><h2 data-k=tasks></h2><div class=row><input id=task placeholder="..."><button id=addTask data-k=add></button></div><ul id=tasks></ul><p><span id=tdone>0</span>/<span id=ttot>0</span> <span data-k=done></span></p></section>
+<section class=card><h2 data-k=budget></h2><div class=row><input id=bname data-ph=name><input id=bamt type=number min=0 step=0.01 data-ph=amount><button id=addB data-k=add></button></div><ul id=blist></ul><p class=big><span data-k=total></span>: <span id=btot>0</span></p></section><section class=card><h2 data-k=items></h2><div id=ideas class=grid></div></section></main>
+<footer><span data-k=save_note></span> · ARA 4100 · <button id=clear data-k=clear></button></footer>
+<script>const D={"num": 4100, "theme": {"en": "Dogs", "pt": "Cachorros", "es": "Perros"}, "role": {"en": "Planner", "pt": "Planejador", "es": "Planificador"}, "emoji": "🐶", "items": [{"en": "Morning walk", "pt": "Passeio da manhã", "es": "Paseo de la mañana"}, {"en": "Training session", "pt": "Treino de comandos", "es": "Sesión de entrenamiento"}, {"en": "Play and enrichment", "pt": "Brincadeira e enriquecimento", "es": "Juego y enriquecimiento"}, {"en": "Grooming check", "pt": "Conferir pelagem e unhas", "es": "Revisar pelaje y uñas"}], "ui": {"en": {"add": "Add", "save_note": "Saved only in this browser.", "lang": "Language", "items": "Care ideas", "total": "Total", "done": "done", "guests": "Pets & records", "confirmed": "checked", "tables": "Record", "moments": "Moments", "search": "Search ideas…", "welcome": "Care note", "generate": "Generate", "copy": "Copy", "countdown": "days to go", "budget": "Budget", "tasks": "Tasks", "name": "Name", "amount": "Amount", "responsibility": "Responsibility", "planb": "Plan B", "faq": "Good to know", "export": "Copy summary", "clear": "Clear saved data", "date": "Next care date", "time": "Time", "note": "Note", "rsvp": "RSVP", "table": "Record", "step": "Step"}, "pt": {"add": "Adicionar", "save_note": "Salvo apenas neste navegador.", "lang": "Idioma", "items": "Ideias de cuidado", "total": "Total", "done": "feitas", "guests": "Pets e registros", "confirmed": "conferidos", "tables": "Registro", "moments": "Momentos", "search": "Buscar ideias…", "welcome": "Nota de cuidado", "generate": "Gerar", "copy": "Copiar", "countdown": "dias restantes", "budget": "Orçamento", "tasks": "Tarefas", "name": "Nome", "amount": "Valor", "responsibility": "Responsabilidade", "planb": "Plano B", "faq": "Bom saber", "export": "Copiar resumo", "clear": "Apagar dados salvos", "date": "Próxima data de cuidado", "time": "Hora", "note": "Nota", "rsvp": "Confirmação", "table": "Registro", "step": "Etapa"}, "es": {"add": "Añadir", "save_note": "Guardado solo en este navegador.", "lang": "Idioma", "items": "Ideas de cuidado", "total": "Total", "done": "hechas", "guests": "Mascotas y registros", "confirmed": "conferidos", "tables": "Registro", "moments": "Momentos", "search": "Buscar ideas…", "welcome": "Nota de cuidado", "generate": "Generar", "copy": "Copiar", "countdown": "días restantes", "budget": "Presupuesto", "tasks": "Tareas", "name": "Nombre", "amount": "Importe", "responsibility": "Responsabilidad", "planb": "Plan B", "faq": "Bueno saber", "export": "Copiar resumen", "clear": "Borrar datos guardados", "date": "Próxima fecha de cuidado", "time": "Hora", "note": "Nota", "rsvp": "Confirmación", "table": "Registro", "step": "Paso"}}, "desc": {"en": "Plan tasks, deadlines, budget and countdown.", "pt": "Planeje tarefas, prazos, orçamento e contagem regressiva.", "es": "Planifica tareas, plazos, presupuesto y cuenta regresiva."}};const K="ara4100";let L=localStorage.getItem(K+"-lang")||"en";let S=JSON.parse(localStorage.getItem(K)||"{}");
+const $=id=>document.getElementById(id);const save=()=>localStorage.setItem(K,JSON.stringify(S));
+function tr(){document.documentElement.lang=L;$("lang").value=L;$("desc").textContent=D.desc[L]+" "+D.emoji;
+document.querySelectorAll("[data-k]").forEach(e=>e.textContent=D.ui[L][e.dataset.k]||e.dataset.k);
+document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=D.ui[L][e.dataset.ph]||"");
+$("ideas").innerHTML=D.items.map(i=>`<div class=chip>${D.emoji} ${i[L]}</div>`).join("");render()}
+$("lang").onchange=e=>{L=e.target.value;localStorage.setItem(K+"-lang",L);tr()};
+$("clear").onclick=()=>{S={};save();tr()};
+function li(t,fn){const e=document.createElement("li");e.textContent=t;if(fn){const b=document.createElement("button");b.textContent="✓";b.style.marginLeft=".5rem";b.onclick=fn;e.appendChild(b)}return e}
+function render(){
+ if($("tasks")){S.tasks=S.tasks||[];S.budget=S.budget||[];$("date").value=S.date||"";
+  const cd=S.date?Math.ceil((new Date(S.date)-new Date(new Date().toDateString()))/864e5):null;$("cd").textContent=cd===null?"—":cd;
+  $("tasks").innerHTML="";S.tasks.forEach((t,i)=>$("tasks").appendChild(li((t.done?"✅ ":"⬜ ")+t.t,()=>{t.done=!t.done;save();render()})));
+  $("tdone").textContent=S.tasks.filter(t=>t.done).length;$("ttot").textContent=S.tasks.length;
+  $("blist").innerHTML="";S.budget.forEach(b=>$("blist").appendChild(li(b.n+": "+Number(b.v).toFixed(2))));
+  $("btot").textContent=S.budget.reduce((a,b)=>a+Number(b.v||0),0).toFixed(2)}
+ if($("glist")){S.guests=S.guests||[];S.resp=S.resp||[];$("glist").innerHTML="";
+  S.guests.forEach(g=>$("glist").appendChild(li((g.ok?"✅ ":"⬜ ")+g.n+" · "+D.ui[L].table+" "+g.tb,()=>{g.ok=!g.ok;save();render()})));
+  $("gconf").textContent=S.guests.filter(g=>g.ok).length;$("gtot").textContent=S.guests.length;
+  $("rlist").innerHTML="";S.resp.forEach(r=>$("rlist").appendChild(li(r.n+" → "+r.t)))}
+ if($("steps")){S.steps=S.steps||D.items.map(i=>({t:i, done:false}));$("steps").innerHTML="";
+  S.steps.forEach(s=>$("steps").appendChild(li((s.done?"✅ ":"⬜ ")+s.t[L],()=>{s.done=!s.done;save();render()})));
+  $("sdone").textContent=S.steps.filter(s=>s.done).length;$("stot").textContent=S.steps.length;
+  $("planb").innerHTML=D.items.map(i=>`<div class=chip>☔ ${i[L]}</div>`).join("")}
+ if($("mlist")){S.moments=S.moments||[];$("mlist").innerHTML="";
+  [...S.moments].sort((a,b)=>a.t.localeCompare(b.t)).forEach(m=>$("mlist").appendChild(li(m.t+" — "+m.n)));
+  $("mtot").textContent=S.moments.length}
+ if($("cards")){const q=($("q").value||"").toLowerCase();
+  $("cards").innerHTML=D.items.filter(i=>i[L].toLowerCase().includes(q)).map(i=>`<div class=chip>${D.emoji} ${i[L]}</div>`).join("");
+  $("faq").innerHTML=D.items.map(i=>`<details><summary>${i[L]}</summary><p>${D.desc[L]}</p></details>`).join("")}
+}
+const on=(id,fn)=>{if($(id))$(id).onclick=fn};
+on("addTask",()=>{if($("task").value){S.tasks.push({t:$("task").value,done:false});$("task").value="";save();render()}});
+on("addB",()=>{if($("bname").value){S.budget.push({n:$("bname").value,v:$("bamt").value||0});save();render()}});
+if($("date"))$("date").onchange=e=>{S.date=e.target.value;save();render()};
+on("addG",()=>{if($("gname").value){S.guests.push({n:$("gname").value,tb:$("gtable").value||1,ok:false});$("gname").value="";save();render()}});
+on("addR",()=>{if($("rname").value){S.resp.push({n:$("rname").value,t:$("rtask").value});save();render()}});
+on("genW",()=>{const n=$("wname").value||"✨";$("wout").textContent=D.emoji+" "+n+" — "+D.theme[L]+"! "+D.desc[L]});
+on("addM",()=>{if($("mnote").value){S.moments.push({t:$("mtime").value||"00:00",n:$("mnote").value});$("mnote").value="";save();render()}});
+on("exp",async()=>{const txt=S.moments.map(m=>m.t+" — "+m.n).join("\n");try{await navigator.clipboard.writeText(txt);$("expok").textContent="✓"}catch(e){$("expok").textContent=txt}});
+if($("q"))$("q").oninput=render;
+tr();</script></body></html>
