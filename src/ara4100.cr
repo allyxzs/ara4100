@@ -40,8 +40,8 @@ module Ara4100
   end
 
   # Days between today and the pet care date (negative when past).
-  def self.countdown_days(today : Time, pet care : Time) : Int32
-    ((pet care - today).total_days).ceil.to_i
+  def self.countdown_days(today : Time, care_date : Time) : Int32
+    ((care_date - today).total_days).ceil.to_i
   end
 
   def self.budget_total(amounts : Array(Float64)) : Float64
